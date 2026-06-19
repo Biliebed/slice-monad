@@ -186,6 +186,7 @@
         display: none !important;
       }
 
+      /* Mobile optimizations */
       @media (max-width: 768px) {
         .game-container {
           height: 100vh;
@@ -219,6 +220,7 @@
   </head>
   <body>
     <div class="game-container">
+      <!-- Start Screen -->
       <div id="start-screen" class="screen">
         <h1>Slice Monad</h1>
         <p class="instructions">
@@ -228,6 +230,7 @@
         <p class="tip">Swipe to slice • Avoid bombs • Get combos</p>
       </div>
 
+      <!-- Game Canvas -->
       <canvas id="game-canvas"></canvas>
       <div id="score-display">0</div>
       <div id="timer-display">1:00</div>

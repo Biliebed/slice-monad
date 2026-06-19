@@ -7,7 +7,6 @@ const gameImages = {
   bomb: new Image(),
 };
 
-// Load fruit images
 gameImages.mokadel.src =
   "https://lqy3lriiybxcejon.public.blob.vercel-storage.com/1aa6e28d-994e-4ec3-8394-d5da0100256e/mokadel%201-liXxIanUi85DwjX5Vch3f4jrnBxujr.png?m78D";
 gameImages.molandak.src =
@@ -23,7 +22,6 @@ Object.values(gameImages).forEach((img) => {
   img.crossOrigin = "anonymous";
 });
 
-// Game classes
 class Fruit {
   constructor(x, y, type) {
     this.x = x;
@@ -334,7 +332,6 @@ class Blade {
   }
 }
 
-// Game logic
 document.addEventListener("DOMContentLoaded", () => {
   const canvas = document.getElementById("game-canvas");
   const ctx = canvas.getContext("2d");
@@ -356,6 +353,7 @@ document.addEventListener("DOMContentLoaded", () => {
   let comboTimer = null;
   let animationId;
   let isMuted = false;
+
   let gameTime = 60;
   let timerInterval = null;
 
@@ -393,18 +391,16 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function initializeFarcadeSDK() {
     try {
-      if (window.FarcadeSDK) {
-        window.FarcadeSDK.on("play_again", () => {
-          resetGame();
-          startGame();
-        });
+      window.FarcadeSDK.on("play_again", () => {
+        resetGame();
+        startGame();
+      });
 
-        window.FarcadeSDK.on("toggle_mute", (data) => {
-          isMuted = data.isMuted;
-        });
+      window.FarcadeSDK.on("toggle_mute", (data) => {
+        isMuted = data.isMuted;
+      });
 
-        window.FarcadeSDK.singlePlayer.actions.ready();
-      }
+      window.FarcadeSDK.singlePlayer.actions.ready();
     } catch (error) {
       console.log("Farcade SDK not available:", error);
     }
@@ -436,9 +432,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function triggerHapticFeedback() {
     try {
-      if (window.FarcadeSDK) {
-        window.FarcadeSDK.singlePlayer.actions.hapticFeedback();
-      }
+      window.FarcadeSDK.singlePlayer.actions.hapticFeedback();
     } catch (error) {
       if (navigator.vibrate) {
         navigator.vibrate(50);
@@ -517,16 +511,14 @@ document.addEventListener("DOMContentLoaded", () => {
     triggerHapticFeedback();
 
     try {
-      if (window.FarcadeSDK) {
-        window.FarcadeSDK.singlePlayer.actions.gameOver({
-          score: score,
-          metadata: {
-            fruitsSliced: fruits.filter((f) => f.sliced).length,
-            maxCombo: combo,
-            timeRemaining: gameTime,
-          },
-        });
-      }
+      window.FarcadeSDK.singlePlayer.actions.gameOver({
+        score: score,
+        metadata: {
+          fruitsSliced: fruits.filter((f) => f.sliced).length,
+          maxCombo: combo,
+          timeRemaining: gameTime,
+        },
+      });
     } catch (error) {
       console.log("Farcade SDK not available for game over:", error);
       resetGame();

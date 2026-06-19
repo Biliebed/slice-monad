@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Slice Monad</title>
+    <script src="https://cdn.jsdelivr.net/npm/@farcade/game-sdk@0.3.0/dist/index.min.js"></script>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Arial", sans-serif;
+      }
+
+      body {
+        background: linear-gradient(to bottom, #1e293b, #0f172a);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        overflow: hidden;
+      }
+
+      .game-container {
+        position: relative;
+        width: 100%;
+        max-width: 800px;
+        height: 90vh;
+        max-height: 600px;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      }
+
+      #game-canvas {
+        background-image: url("https://lqy3lriiybxcejon.public.blob.vercel-storage.com/1aa6e28d-994e-4ec3-8394-d5da0100256e/baground%20monad%201-u9uhEkXbyCnFux7RIBRTSKvsUZRtZZ.webp?o7xh");
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        width: 100%;
+        height: 100%;
+        display: block;
+        cursor: crosshair;
+      }
+
+      .screen {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        background-color: rgba(15, 23, 42, 0.85);
+        backdrop-filter: blur(5px);
+        padding: 2rem;
+        text-align: center;
+        z-index: 10;
+      }
+
+      h1 {
+        font-size: 3.5rem;
+        color: white;
+        margin-bottom: 1.5rem;
+        text-shadow: 0 4px 15px rgba(0, 0, 0, 0.9);
+        font-weight: bold;
+      }
+
+      .instructions {
+        font-size: 1.2rem;
+        color: #f1f5f9;
+        margin-bottom: 1.5rem;
+        line-height: 1.6;
+        text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+      }
+
+      button {
+        background-color: #16a34a;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        padding: 1rem 2rem;
+        font-size: 1.5rem;
+        font-weight: bold;
+        cursor: pointer;
+        transition: all 0.2s;
+        margin: 0.5rem;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+      }
+
+      button:hover {
+        background-color: #15803d;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.6);
+      }
+
+      button:active {
+        transform: translateY(0);
+      }
+
+      .tip {
+        font-size: 0.9rem;
+        color: #cbd5e1;
+        margin-top: 1.5rem;
+        text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+      }
+
+      #score-display {
+        position: absolute;
+        top: 1rem;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 2.5rem;
+        font-weight: bold;
+        color: white;
+        text-shadow: 0 3px 8px rgba(0, 0, 0, 0.9);
+        z-index: 5;
+        pointer-events: none;
+        background-color: rgba(0, 0, 0, 0.3);
+        padding: 0.5rem 1rem;
+        border-radius: 8px;
+        backdrop-filter: blur(5px);
+      }
+
+      #timer-display {
+        position: absolute;
+        top: 1rem;
+        right: 1rem;
+        font-size: 2rem;
+        font-weight: bold;
+        color: white;
+        text-shadow: 0 3px 8px rgba(0, 0, 0, 0.9);
+        z-index: 5;
+        pointer-events: none;
+        background-color: rgba(0, 0, 0, 0.3);
+        padding: 0.5rem 1rem;
+        border-radius: 8px;
+        backdrop-filter: blur(5px);
+      }
+
+      .timer-warning {
+        color: #f87171;
+        animation: pulse 1s infinite alternate;
+      }
+
+      @keyframes pulse {
+        from {
+          opacity: 0.8;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+
+      #combo-text {
+        position: absolute;
+        top: 30%;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 2rem;
+        font-weight: bold;
+        color: #fbbf24;
+        text-shadow: 0 3px 8px rgba(0, 0, 0, 0.9);
+        z-index: 5;
+        animation: bounce 0.5s infinite alternate;
+        pointer-events: none;
+        background-color: rgba(0, 0, 0, 0.4);
+        padding: 0.5rem 1rem;
+        border-radius: 8px;
+        backdrop-filter: blur(5px);
+      }
+
+      @keyframes bounce {
+        from {
+          transform: translateX(-50%) translateY(0);
+        }
+        to {
+          transform: translateX(-50%) translateY(-20px);
+        }
+      }
+
+      .hidden {
+        display: none !important;
+      }
+
+      @media (max-width: 768px) {
+        .game-container {
+          height: 100vh;
+          max-height: none;
+          border-radius: 0;
+        }
+
+        h1 {
+          font-size: 2.5rem;
+        }
+
+        button {
+          font-size: 1.2rem;
+          padding: 0.8rem 1.5rem;
+        }
+
+        #score-display {
+          font-size: 2rem;
+        }
+
+        #timer-display {
+          font-size: 1.8rem;
+          right: 0.8rem;
+        }
+
+        .screen {
+          background-color: rgba(15, 23, 42, 0.9);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="game-container">
+      <div id="start-screen" class="screen">
+        <h1>Slice Monad</h1>
+        <p class="instructions">
+          Slice fruits with your finger or mouse.<br />Avoid the bombs!<br />You have 60 seconds!
+        </p>
+        <button id="play-button">Play</button>
+        <p class="tip">Swipe to slice • Avoid bombs • Get combos</p>
+      </div>
+
+      <canvas id="game-canvas"></canvas>
+      <div id="score-display">0</div>
+      <div id="timer-display">1:00</div>
+      <div id="combo-text" class="hidden">COMBO! +50</div>
+    </div>
+
+    <script src="game.js"></script>
+  </body>
+</html>

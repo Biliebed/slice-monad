@@ -1,22 +1,38 @@
-# Slice Monad 🍉⚡
+# Slice Monad 🍉
 
-Monad-themed fruit slicing game with 60-second timer!
+A fun fruit-slicing game inspired by Fruit Ninja, built with vanilla JavaScript and HTML5 Canvas.
 
 ## Features
-- 🍎 Slice 4 Monad characters: Mokadel, Molandak, Lyrafee, Chog
-- 💣 Avoid bombs!
-- ⏱️ 60-second time limit
-- 🔥 Combo system (+50 points for 3+ slices in a row)
-- 📱 Mobile & Desktop friendly
-- 🎮 Farcade SDK integrated
+- 🎮 Swipe to slice fruits
+- 💣 Avoid bombs
+- ⏱️ 60-second timer
+- 🎯 Combo system (+50 bonus for 3+ consecutive slices)
+- 📱 Mobile-friendly (touch support)
+- 🎵 Sound effects & haptic feedback
 
-## Play
-- **Mouse:** Click and drag to slice
-- **Touch:** Swipe to slice
+## How to Play
+1. Swipe your finger/mouse across fruits to slice them
+2. Avoid slicing bombs (instant game over!)
+3. Chain slices together for combo bonuses
+4. Score as high as you can in 60 seconds!
+
+## Scoring
+- **Mokadel**: 10 points
+- **Molandak**: 10 points
+- **Lyrafee**: 15 points
+- **Chog**: 25 points
+- **Combo (3+ in a row)**: +50 bonus
+
+## Tech Stack
+- HTML5 Canvas
+- Vanilla JavaScript (ES6+)
+- Farcade SDK integration
 
 ## Deploy
+Deploy to Vercel:
 ```bash
-npm run deploy
+vercel --prod
 ```
 
-Built with vanilla JavaScript, Canvas API, and Farcade SDK.
+## Credits
+Built for the Monad ecosystem by Biliebed
